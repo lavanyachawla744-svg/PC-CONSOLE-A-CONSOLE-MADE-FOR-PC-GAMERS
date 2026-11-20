@@ -1,0 +1,61 @@
+LAVU PC Console - third-party notices
+=====================================
+
+LAVU 3.x is written in Rust. It is a single program (LavuLauncher.exe) with no separate runtime to install.
+
+MAIN COMPONENTS (statically linked into LavuLauncher.exe)
+  Rust standard library ................. MIT OR Apache-2.0
+  winit (window and input) .............. Apache-2.0
+  softbuffer (putting frames on screen) . MIT OR Apache-2.0
+  tiny-skia (2D drawing) ................ BSD-3-Clause
+  fontdue (text rendering) .............. MIT
+  image (JPEG / PNG / WebP / ICO) ....... MIT OR Apache-2.0
+  sysinfo (process list) ................ MIT
+  rfd (file and message dialogs) ........ MIT
+  gilrs (generic game controllers) ...... MIT OR Apache-2.0
+  arboard (clipboard paste in dialogs) .. MIT OR Apache-2.0
+  chrono, serde_json, regex, md5,
+  fastrand, windows-sys ................. MIT and / or Apache-2.0
+  These libraries pull in further small Rust crates under permissive licences (MIT, Apache-2.0, BSD, Zlib, ISC,
+  Unicode). Run "cargo install cargo-about && cargo about generate" in the source folder to list all of them.
+
+BUNDLED FONT
+  Open Sans (Light, Regular, Semibold, Bold) - Apache License 2.0, (c) Steve Matteson / Google.
+  It is only a fallback: LAVU uses Segoe UI from Windows when it is present.
+
+BUNDLED EMULATORS (3.1) - in the "emulators" folder, unmodified official builds
+  RPCS3 (PlayStation 3) ................. GNU GPL v2 - https://rpcs3.net - source: https://github.com/RPCS3/rpcs3
+                                          Build v0.0.43-20581-fd027c99. Licence text: emulators\rpcs3\LICENSE.txt
+  Xenia Canary (Xbox 360) ............... BSD 3-Clause - https://xenia.jp - source: https://github.com/xenia-canary/xenia-canary
+                                          Build 02d2cb5. Licence text: emulators\xenia\LICENSE.txt
+  All credit for the emulators goes to the RPCS3 and Xenia developers and contributors. LAVU is a separate program
+  that only starts them (it does not link to or modify them), passing the disc image or game folder you chose.
+  LAVU does not contain, bundle or download any game, firmware or encryption key - supply your own, dumped from
+  hardware you own. See emulators\README.txt.
+  LAVU reads the title (PARAM.SFO) and icon (ICON0.PNG) of PS3 games so the tile can show them.
+  The Rust version no longer includes Python, PySide6 / Qt, pygame or psutil, which the 3.0 Python build used.
+
+SOUNDS AND ARTWORK
+  LAVU plays the sounds already installed with Windows (they belong to Microsoft and are not copied or bundled).
+  Game covers and the large HD background pictures shown behind the home screen are NOT part of LAVU. They are read
+  from your own Steam cache on this PC (library_hero.jpg / library_600x900.jpg), from the game's disc image (PS3
+  ICON0.PNG), or from pictures you choose yourself. They are copyrighted works of the game's publishers, developers
+  and artists and are only displayed on your own screen; LAVU does not copy, upload or redistribute them.
+  The LAVU logo orb and the start-up (boot) animation are drawn in code by LAVU. The boot animation is only
+  inspired by the feel of classic console start-ups: it contains no logo, picture, animation or sound taken from
+  any console or company.
+
+LICENCE OF LAVU ITSELF
+  LAVU's own source code and interface are released under the MIT licence - see LICENSE.txt.
+
+CREDITS
+  PC-console interface and console-style gaming experience: designed by Lavanya Chawla. RPCS3 and Xenia Canary
+  remain independent emulator projects; all emulator credit belongs to their developers and contributors.
+  Emulation: the RPCS3 team and contributors (PlayStation 3) and the Xenia / Xenia Canary team and contributors
+  (Xbox 360). Fonts: Steve Matteson / Google (Open Sans). Libraries: the authors of the Rust crates listed above.
+
+TRADEMARKS
+  Windows and Xbox are trademarks of Microsoft Corporation. PlayStation is a trademark of Sony Interactive
+  Entertainment. Steam is a trademark of Valve Corporation. Epic Games is a trademark of Epic Games, Inc. NVIDIA is
+  a trademark of NVIDIA Corporation. All game titles, covers and artwork belong to their respective owners.
+  LAVU is not affiliated with, endorsed by or sponsored by any of them and uses none of their logos.
